@@ -1,0 +1,120 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:  # Cho phép chạy thủ công từ GitHub UI
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      # 1. Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Java
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      # 3. Setup Flutter
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.0'
+          channel: 'stable'
+          cache: true
+          cache-key: 'flutter-:os:-:version:-:arch:-:channel:'
+
+      # 4. Install dependencies
+      - name: Get Flutter dependencies
+        run: flutter pub get
+        working-directory: ./ai_maps_clone
+
+      # 5. Verify build config
+      - name: Verify Flutter setup
+        run: flutter doctor -v
+        working-directory: ./ai_maps_clone
+
+      # 6. Build APK (universal - all architectures in one file)
+      - name: Build Release APK
+        run: flutter build apk --release
+        working-directory: ./ai_maps_clone
+
+      # 7. Build App Bundle (for Play Store)
+      - name: Build App Bundle
+        run: flutter build appbundle --release
+        working-directory: ./ai_maps_clone
+
+      # 8. Upload APK artifact
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: ai_maps_clone/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+      # 9. Upload App Bundle artifact
+      - name: Upload App Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: ai_maps_clone/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
+      # 10. Create Release (chỉ khi push tag)
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            ai_maps_clone/build/app/outputs/flutter-apk/app-release.apk
+            ai_maps_clone/build/app/outputs/bundle/release/app-release.aab
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Job test (tùy chọn)
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+        working-directory: ./ai_maps_clone
+
+      - name: Analyze code
+        run: flutter analyze
+        working-directory: ./ai_maps_clone
+
+      - name: Run tests
+        run: flutter test
+        working-directory: ./ai_maps_clone

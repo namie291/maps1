@@ -1,0 +1,28 @@
+include ':app'
+
+def flutterProjectRoot = rootProject.projectDir.parentFile.toPath()
+
+def flutterSdkPath = flutterProjectRoot.resolve('flutter').toAbsolutePath()
+if (!flutterSdkPath.toFile().exists()) {
+    flutterSdkPath = Paths.get(System.getenv('FLUTTER_ROOT') ?: '/opt/flutter')
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+    def flutterSdkFromProps = localProperties.getProperty('flutter.sdk')
+    if (flutterSdkFromProps != null) {
+        flutterSdkPath = Paths.get(flutterSdkFromProps)
+    }
+}
+
+def flutterGradle = flutterSdkPath.resolve('packages/flutter_tools/gradle/flutter.gradle')
+if (flutterGradle.toFile().exists()) {
+    apply from: flutterGradle.toString()
+} else {
+    println "Flutter SDK not found at $flutterSdkPath"
+    println "Set flutter.sdk in local.properties or FLUTTER_ROOT environment variable"
+}
+
+rootProject.name = 'ai_maps_clone'

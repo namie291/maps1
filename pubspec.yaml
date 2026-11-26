@@ -1,0 +1,116 @@
+name: ai_maps_clone
+description: A clone of AI Maps - Vietnam navigation app with MapLibre integration
+publish_to: 'none'
+version: 1.0.7+16
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # MapLibre GL Native integration
+  maplibre_gl: ^0.19.0
+
+  # State management
+  provider: ^6.1.1
+
+  # Local storage
+  sqflite: ^2.3.2
+  path: ^1.9.0
+
+  # Network
+  http: ^1.2.0
+  dio: ^5.4.0
+
+  # Location & GPS
+  geolocator: ^10.1.0
+  permission_handler: ^11.2.0
+
+  # Animations
+  lottie: ^3.1.0
+
+  # UI
+  google_fonts: ^6.1.0
+  flutter_svg: ^2.0.9
+  cupertino_icons: ^1.0.8
+  phosphor_flutter: ^2.0.0
+  toastification: ^2.2.0
+
+  # Utilities
+  shared_preferences: ^2.2.2
+  package_info_plus: ^4.2.0
+  device_info_plus: ^9.1.1
+  connectivity_plus: ^5.0.2
+  url_launcher: ^6.2.4
+  share_plus: ^7.2.2
+  image_picker: ^1.0.7
+  webview_flutter: ^4.4.2
+  firebase_core: ^2.24.2
+  firebase_analytics: ^10.7.4
+  firebase_auth: ^4.15.3
+  firebase_remote_config: ^4.3.7
+  firebase_app_check: ^0.2.2+3
+  firebase_installations: ^0.2.4+7
+  google_sign_in: ^6.1.6
+  flutter_secure_storage: ^9.0.0
+
+  # Background services
+  flutter_background_service: ^5.0.5
+  flutter_background_service_android: ^6.2.4
+  workmanager: ^0.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  build_runner: ^2.4.7
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/anim/
+    - assets/fonts/
+    - assets/map_styles/
+    - assets/images/
+    - assets/dev/
+    - packages/cupertino_icons/assets/CupertinoIcons.ttf
+    - packages/phosphoricons_flutter/lib/fonts/Phosphor-Bold.ttf
+    - packages/phosphoricons_flutter/lib/fonts/Phosphor-Fill.ttf
+    - packages/toastification/assets/fonts/Toastification_icons.ttf
+
+  fonts:
+    - family: MaterialIcons
+      fonts:
+        - asset: packages/cupertino_icons/assets/CupertinoIcons.ttf
+    - family: Google Sans Flex
+      fonts:
+        - weight: 400
+          asset: assets/fonts/GoogleSansFlex_24pt-Regular.ttf
+        - weight: 500
+          asset: assets/fonts/GoogleSansFlex_24pt-Medium.ttf
+        - weight: 600
+          asset: assets/fonts/GoogleSansFlex_24pt-SemiBold.ttf
+        - weight: 700
+          asset: assets/fonts/GoogleSansFlex_24pt-Bold.ttf
+    - family: D-DIN
+      fonts:
+        - weight: 700
+          asset: assets/fonts/D-DIN-Bold.ttf
+    - family: PhosphorBold
+      fonts:
+        - asset: packages/phosphoricons_flutter/lib/fonts/Phosphor-Bold.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: packages/phosphoricons_flutter/lib/fonts/Phosphor-Fill.ttf
+    - family: CupertinoIcons
+      fonts:
+        - asset: packages/cupertino_icons/assets/CupertinoIcons.ttf
+    - family: ToastificationIcons
+      fonts:
+        - asset: packages/toastification/assets/fonts/Toastification_icons.ttf
